@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Remedial Informatika - Algoritma & Pemrograman (Kelas IX)</title>
+    
+    <!-- Google Fonts: Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        },
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print Styles for PDF / Cetak Bukti Hasil */
+        @media print {
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-break-inside {
+                break-inside: avoid;
+            }
+            .shadow-lg, .shadow-md, .shadow-sm {
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0 !important;
+            }
+        }
+
+        /* Smooth transitions */
+        .option-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-card:active {
+            transform: scale(0.99);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center text-white shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-slate-900 text-base sm:text-lg leading-tight">CBT Informatika</h1>
+                    <p class="text-xs text-slate-500 font-medium">Remedial Algoritma & Pemrograman • Kelas IX</p>
+                </div>
+            </div>
+
+            <!-- Live Quiz Header Info (Hidden until quiz starts) -->
+            <div id="quiz-header-info" class="hidden flex items-center gap-3 sm:gap-5">
+                <div class="hidden md:flex flex-col text-right">
+                    <span id="header-student-name" class="text-sm font-semibold text-slate-800">Nama Siswa</span>
+                    <span id="header-student-class" class="text-xs text-slate-500">Kelas 9A • Absen 01</span>
+                </div>
+                
+                <!-- Violation Badge -->
+                <div id="violation-badge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-semibold" title="Peringatan perpindahan tab/layar">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-red-500" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Pelanggaran: <span id="violation-count">0</span>/3</span>
+                </div>
+
+                <!-- Timer Box -->
+                <div id="timer-box" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 font-mono font-bold text-sm sm:text-base shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 text-blue-600 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span id="timer-display">30:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- 1. VIEW: HALAMAN IDENTITAS PESERTA                         -->
+        <!-- ========================================================= -->
+        <section id="view-identity" class="max-w-2xl mx-auto">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <!-- Decorative Banner -->
+                <div class="bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 px-6 py-8 text-white">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase mb-3">
+                        Evaluasi Perbaikan Nilai • Fase D
+                    </span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold mb-2">Kuis Remedial Informatika</h2>
+                    <p class="text-blue-50 text-sm sm:text-base leading-relaxed">
+                        Bab: <strong>Algoritma dan Pemrograman</strong> (Pseudocode, Flowchart, Modularisasi, Library, Pemrograman Visual & Tekstual).
+                    </p>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <!-- Informasi Ujian -->
+                    <div class="grid grid-cols-3 gap-3 mb-6 p-4 rounded-xl bg-slate-50 border border-slate-100 text-center">
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Jumlah Soal</p>
+                            <p class="font-heading font-bold text-slate-800 text-base sm:text-lg">20 Pilihan Ganda</p>
+                        </div>
+                        <div class="border-x border-slate-200">
+                            <p class="text-xs text-slate-500 font-medium">Durasi Waktu</p>
+                            <p class="font-heading font-bold text-blue-600 text-base sm:text-lg">30 Menit</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 font-medium">Target KKTP</p>
+                            <p class="font-heading font-bold text-emerald-600 text-base sm:text-lg">80 Poin</p>
+                        </div>
+                    </div>
+
+                    <!-- Aturan CBT -->
+                    <div class="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs sm:text-sm space-y-1.5">
+                        <div class="font-semibold flex items-center gap-1.5 text-amber-800">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-600 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Peraturan Mode Ujian (CBT):</span>
+                        </div>
+                        <ul class="list-disc list-inside text-amber-800/90 space-y-1 pl-1">
+                            <li>Urutan soal dan pilihan jawaban diacak secara otomatis untuk setiap peserta.</li>
+                            <li>Dilarang berpindah tab/aplikasi lain selama kuis berlangsung (maksimal 3x peringatan).</li>
+                            <li>Gunakan tombol <strong>Mulai Ujian Fullscreen</strong> untuk pengalaman layar penuh yang optimal.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Form Identitas -->
+                    <form id="identity-form" class="space-y-4">
+                        <div>
+                            <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Lengkap Siswa <span class="text-red-500">*</span></label>
+                            <input type="text" id="student-name" required placeholder="Contoh: Ahmad Fauzan" 
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-slate-800 text-sm sm:text-base">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1.5">Kelas <span class="text-red-500">*</span></label>
+                                <select id="student-class" required 
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-slate-800 bg-white text-sm sm:text-base">
+                                    <option value="" disabled selected>-- Pilih Kelas --</option>
+                                    <option value="9A">Kelas 9A</option>
+                                    <option value="9B">Kelas 9B</option>
+                                    <option value="9C">Kelas 9C</option>
+                                    <option value="9D">Kelas 9D</option>
+                                    <option value="9E">Kelas 9E</option>
+                                    <option value="9F">Kelas 9F</option>
+                                    <option value="9G">Kelas 9G</option>
+                                    <option value="9H">Kelas 9H</option>
+                                    <option value="9I">Kelas 9I</option>
+                                    <option value="9J">Kelas 9J</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="student-absent" class="block text-sm font-semibold text-slate-700 mb-1.5">Nomor Absen <span class="text-red-500">*</span></label>
+                                <input type="number" id="student-absent" min="1" max="45" required placeholder="Contoh: 14" 
+                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition text-slate-800 text-sm sm:text-base">
+                            </div>
+                        </div>
+
+                        <!-- Error Message Inline -->
+                        <div id="form-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs font-medium">
+                            Mohon lengkapi Nama Lengkap, Kelas, dan Nomor Absen dengan benar sebelum memulai.
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pt-4 flex flex-col sm:flex-row gap-3">
+                            <button type="button" onclick="startQuiz(true)" 
+                                class="flex-1 bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-700 hover:to-emerald-700 text-white font-heading font-semibold py-3 px-5 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                                </svg>
+                                <span>Mulai Ujian Fullscreen</span>
+                            </button>
+
+                            <button type="button" onclick="startQuiz(false)" 
+                                class="sm:w-auto bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-heading font-semibold py-3 px-5 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer text-sm">
+                                <span>Mulai Mode Biasa</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. VIEW: HALAMAN PENGERJAAN KUIS                          -->
+        <!-- ========================================================= -->
+        <section id="view-quiz" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Kolom Kiri: Area Soal (8 kolom di layar besar) -->
+                <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <!-- Header Soal -->
+                    <div class="px-6 py-4 bg-slate-50/80 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-lg bg-blue-600 text-white font-heading font-bold text-sm">
+                                Soal <span id="current-q-num">1</span> / 20
+                            </span>
+                            <span id="current-q-topic" class="px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+                                Pembuatan Pseudocode
+                            </span>
+                        </div>
+                        <button type="button" onclick="toggleFullscreen()" class="text-xs text-slate-500 hover:text-blue-600 flex items-center gap-1 font-medium px-2 py-1 rounded-lg hover:bg-slate-100 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                            </svg>
+                            <span>Layar Penuh</span>
+                        </button>
+                    </div>
+
+                    <!-- Isi Pertanyaan & Media (Kode/SVG Flowchart) -->
+                    <div class="p-6 sm:p-8 flex-grow">
+                        <div id="question-text" class="text-slate-800 text-base sm:text-lg font-medium leading-relaxed mb-5">
+                            <!-- Pertanyaan dimuat di sini -->
+                        </div>
+
+                        <!-- Container Visual/Kode Tambahan (jika ada) -->
+                        <div id="question-media" class="hidden mb-6">
+                            <!-- SVG Flowchart / Blok Kode dimuat di sini -->
+                        </div>
+
+                        <!-- Pilihan Jawaban (A, B, C, D) -->
+                        <div id="options-container" class="space-y-3">
+                            <!-- Opsi jawaban dimuat secara dinamis -->
+                        </div>
+                    </div>
+
+                    <!-- Footer Navigasi Soal -->
+                    <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <button type="button" id="btn-prev" onclick="prevQuestion()" 
+                            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm flex items-center gap-1.5 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                            </svg>
+                            <span>Sebelumnya</span>
+                        </button>
+
+                        <button type="button" id="btn-doubt" onclick="toggleDoubt()" 
+                            class="px-4 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+                            <input type="checkbox" id="doubt-checkbox" class="rounded text-amber-600 focus:ring-amber-500 pointer-events-none">
+                            <span>Ragu-ragu</span>
+                        </button>
+
+                        <button type="button" id="btn-next" onclick="nextQuestion()" 
+                            class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                            <span>Selanjutnya</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+
+                        <button type="button" id="btn-finish-inline" onclick="openConfirmModal()" 
+                            class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+                            <span>Selesai & Kumpulkan</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Navigasi Nomor Soal (4 kolom di layar besar) -->
+                <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 sticky top-24">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-heading font-bold text-slate-800 text-base">Navigasi Nomor Soal</h3>
+                        <span id="answered-counter" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">
+                            0 / 20 Terjawab
+                        </span>
+                    </div>
+
+                    <!-- Grid Nomor 1 - 20 -->
+                    <div id="question-grid" class="grid grid-cols-5 gap-2.5 mb-5">
+                        <!-- Tombol nomor dimuat via JS -->
+                    </div>
+
+                    <!-- Legenda Warna -->
+                    <div class="space-y-2 pt-4 border-t border-slate-100 text-xs text-slate-600 mb-6">
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded bg-emerald-500 inline-block"></span>
+                            <span>Sudah Dijawab</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded bg-amber-400 inline-block"></span>
+                            <span>Ragu-ragu</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+                            <span>Belum Dijawab</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded ring-2 ring-blue-600 bg-white inline-block"></span>
+                            <span>Soal Aktif Sekarang</span>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Selesai Ujian -->
+                    <button type="button" onclick="openConfirmModal()" 
+                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-heading font-semibold text-sm shadow-sm hover:shadow transition flex items-center justify-center gap-2 cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Selesai & Lihat Hasil</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. VIEW: HALAMAN HASIL & PEMBAHASAN REMEDIAL              -->
+        <!-- ========================================================= -->
+        <section id="view-result" class="hidden space-y-6">
+            
+            <!-- Kop Resmi Khusus Print PDF -->
+            <div class="hidden print-only border-b-2 border-slate-800 pb-4 mb-6">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="font-heading font-bold text-xl uppercase tracking-wide">Bukti Hasil Kuis Remedial Informatika</h1>
+                        <p class="text-sm text-slate-600">Materi: Algoritma dan Pemrograman • Fase D (SMP Kelas IX)</p>
+                    </div>
+                    <div class="text-right text-xs text-slate-500">
+                        <p id="print-timestamp">Tanggal: -</p>
+                        <p>Sistem CBT Informatika</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Ringkasan Skor & Identitas -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    
+                    <!-- Identitas Siswa -->
+                    <div class="md:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
+                            <span>Laporan Hasil Evaluasi Remedial</span>
+                        </div>
+                        <h2 id="res-student-name" class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">Nama Siswa</h2>
+                        
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <p class="text-xs text-slate-500">Kelas / Absen</p>
+                                <p id="res-student-class" class="font-semibold text-slate-800 text-sm sm:text-base">9A • Absen 01</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                                <p class="text-xs text-slate-500">Jawaban Benar</p>
+                                <p id="res-correct-count" class="font-semibold text-emerald-600 text-sm sm:text-base">0 / 20 Soal</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 col-span-2 sm:col-span-1">
+                                <p class="text-xs text-slate-500">Catatan CBT</p>
+                                <p id="res-violations" class="font-semibold text-slate-700 text-sm sm:text-base">0 Pelanggaran</p>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi -->
+                        <div class="pt-2 flex flex-wrap gap-3 no-print">
+                            <button type="button" onclick="window.print()" 
+                                class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-heading font-semibold text-sm shadow-sm flex items-center gap-2 transition cursor-pointer">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                                </svg>
+                                <span>Cetak / Unduh Bukti PDF</span>
+                            </button>
+
+                            <button type="button" onclick="location.reload()" 
+                                class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-heading font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                                <span>Ulangi Kuis</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Skor Akhir & Status KKTP -->
+                    <div class="md:col-span-5 flex flex-col items-center justify-center p-6 rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50/60 border border-slate-200 text-center">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Nilai Akhir Remedial</span>
+                        <div id="res-score" class="font-heading text-6xl font-extrabold text-blue-600 my-1">0</div>
+                        <p class="text-xs text-slate-500 mb-3">Kriteria Ketuntasan (KKTP): <strong>80</strong></p>
+                        
+                        <div id="res-status-badge" class="px-4 py-1.5 rounded-full text-sm font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            TUNTAS / LULUS REMEDIAL
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rincian Analisis Kompetensi per Topik -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 print-break-inside">
+                <h3 class="font-heading font-bold text-lg text-slate-900 mb-1">Analisis Penguasaan Kompetensi per Topik</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mb-5">Pemetaan capaian belajar berdasarkan 5 sub-materi Algoritma dan Pemrograman:</p>
+                
+                <div id="topic-analysis-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Kartu analisis per topik dirender di sini -->
+                </div>
+            </div>
+
+            <!-- Kunci Jawaban & Pembahasan Lengkap -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900">Rekapitulasi Jawaban Peserta</h3>
+                        <p class="text-xs sm:text-sm text-slate-500">Daftar soal beserta status ketepatan jawaban yang Anda pilih.</p>
+                    </div>
+                    <!-- Filter Pembahasan -->
+                    <div class="flex gap-2 no-print">
+                        <button type="button" onclick="filterReview('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white cursor-pointer">Semua (20)</button>
+                        <button type="button" onclick="filterReview('wrong')" id="filter-wrong" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Jawaban Keliru</button>
+                    </div>
+                </div>
+
+                <div id="review-list" class="space-y-6">
+                    <!-- Daftar review 20 soal dirender di sini -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 mt-auto no-print">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
+            <p>Sistem Evaluasi Remedial Informatika Fase D (SMP Kelas IX) • Kurikulum Merdeka</p>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: KONFIRMASI SELESAI UJIAN                          -->
+    <!-- ========================================================= -->
+    <div id="modal-confirm" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 animate-fade-in">
+            <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-center text-slate-900 mb-2">Kumpulkan Jawaban Kuis?</h3>
+            <p id="confirm-summary-text" class="text-sm text-center text-slate-600 mb-6">
+                Anda telah menjawab 20 dari 20 soal. Setelah dikumpulkan, jawaban tidak dapat diubah kembali.
+            </p>
+            <div class="flex gap-3">
+                <button type="button" onclick="closeConfirmModal()" class="flex-1 py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition cursor-pointer">
+                    Periksa Lagi
+                </button>
+                <button type="button" onclick="submitQuiz()" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                    Ya, Kumpulkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: PERINGATAN ANTI-CURANG (TAB SWITCH / FULLSCREEN) -->
+    <!-- ========================================================= -->
+    <div id="modal-warning" class="fixed inset-0 z-50 hidden bg-red-950/75 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-red-500">
+            <div class="w-14 h-14 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg text-center text-red-700 mb-2">Peringatan Pengawas CBT!</h3>
+            <p id="warning-message-text" class="text-sm text-center text-slate-700 mb-3">
+                Sistem mendeteksi Anda meninggalkan halaman kuis atau keluar dari mode layar penuh.
+            </p>
+            <div class="p-3 rounded-xl bg-red-50 border border-red-200 text-center text-xs font-semibold text-red-800 mb-5">
+                Peringatan ke-<span id="modal-violation-num">1</span> dari maksimal 3 kali.<br>
+                Jika mencapai 3 kali, kuis akan otomatis diakhiri!
+            </div>
+            <button type="button" onclick="acknowledgeWarning()" class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-heading font-semibold text-sm shadow-md transition cursor-pointer">
+                Saya Mengerti & Kembali Mengerjakan
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIC & BANK SOAL (20 SOAL PROPORSIONAL)        -->
+    <!-- ========================================================= -->
+    <script>
+        /**
+         * BANK SOAL REMEDIAL INFORMATIKA KELAS IX (FASE D)
+         * Terbagi proporsional menjadi 5 topik (masing-masing 4 soal = 20 soal):
+         * 1. Pembuatan Pseudocode (4 soal)
+         * 2. Simbol dan Pembuatan Flowchart (4 soal)
+         * 3. Modularisasi: Fungsi dan Prosedur (4 soal)
+         * 4. Penggunaan Library / Pustaka Kode (4 soal)
+         * 5. Praktik Pemrograman Visual (Scratch/Blockly) dan Tekstual (Python) (4 soal)
+         */
+        const RAW_QUESTIONS = [
+            // =========================================================================
+            // TOPIK 1: PEMBUATAN PSEUDOCODE (4 SOAL)
+            // =========================================================================
+            {
+                id: 1,
+                topic: "Pembuatan Pseudocode",
+                question: "Apa tujuan utama penulisan <strong>pseudocode</strong> dalam tahap perancangan algoritma sebelum membuat program sesungguhnya?",
+                media: null,
+                options: [
+                    "Menuliskan logika langkah penyelesaian masalah dengan bahasa menyerupai bahasa manusia yang terstruktur agar mudah dipahami dan diterjemahkan ke bahasa pemrograman.",
+                    "Mengubah kode program secara langsung menjadi bahasa mesin (biner 0 dan 1) agar dapat dieksekusi oleh prosesor komputer.",
+                    "Menggambar bentuk-bentuk geometris standar untuk memetakan aliran data jaringan komputer.",
+                    "Menghias tampilan antarmuka aplikasi web agar lebih menarik bagi pengguna akhir."
+                ],
+                correctIndex: 0,
+                explanation: "Pseudocode (kode semu) adalah deskripsi algoritma tingkat tinggi yang ringkas dan terstruktur menggunakan bahasa yang mudah dibaca manusia, tanpa terikat aturan sintaks bahasa pemrograman tertentu."
+            },
+            {
+                id: 2,
+                topic: "Pembuatan Pseudocode",
+                question: "Perhatikan potongan pseudocode berikut untuk menghitung luas persegi panjang. Baris yang tepat untuk melengkapi bagian <code>[ ... ]</code> adalah:",
+                media: `<pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">PROGRAM Hitung_Luas_Persegi_Panjang
+DEKLARASI:
+  panjang, lebar, luas : integer
+ALGORITMA:
+  INPUT(panjang)
+  INPUT(lebar)
+  [ ... ]
+  OUTPUT(luas)
+END PROGRAM</pre>`,
+                options: [
+                    "luas ← panjang * lebar",
+                    "panjang * lebar ← luas",
+                    "luas == panjang + lebar",
+                    "PRINT(panjang * lebar)"
+                ],
+                correctIndex: 0,
+                explanation: "Dalam pseudocode, operator penugasan (assignment) menggunakan tanda panah kiri (←) atau sama dengan (=) dengan variabel penampung hasil di sebelah kiri: <code>luas ← panjang * lebar</code>."
+            },
+            {
+                id: 3,
+                topic: "Pembuatan Pseudocode",
+                question: "Perhatikan pseudocode penentuan kelulusan berikut. Jika nilai <code>skor = 75</code>, apa output yang akan ditampilkan oleh algoritma tersebut?",
+                media: `<pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">ALGORITMA Cek_Kelulusan
+  skor ← 75
+  IF (skor >= 75) THEN
+    OUTPUT("Lulus Remedial")
+  ELSE
+    OUTPUT("Belum Lulus")
+  END IF</pre>`,
+                options: [
+                    "Lulus Remedial",
+                    "Belum Lulus",
+                    "Lulus Remedial dan Belum Lulus",
+                    "Tidak menghasilkan output apa pun (Error)"
+                ],
+                correctIndex: 0,
+                explanation: "Kondisi percabangan menggunakan operator <code>>=</code> (lebih besar atau sama dengan). Karena <code>75 >= 75</code> bernilai Benar (True), maka blok <code>THEN</code> dijalankan dan mencetak 'Lulus Remedial'."
+            },
+            {
+                id: 4,
+                topic: "Pembuatan Pseudocode",
+                question: "Dalam struktur pseudocode standar, bagian yang berfungsi untuk mendefinisikan nama variabel beserta tipe datanya (seperti integer, float, atau string) disebut bagian...",
+                media: null,
+                options: [
+                    "Deklarasi (Declaration)",
+                    "Judul Program (Header)",
+                    "Deskripsi / Badan Algoritma",
+                    "Komentar (Comment)"
+                ],
+                correctIndex: 0,
+                explanation: "Struktur pseudocode terbagi menjadi 3 bagian utama: 1) Judul Program, 2) Deklarasi (tempat mendaftarkan variabel/konstanta dan tipe datanya), serta 3) Deskripsi/Algoritma (langkah-langkah proses)."
+            },
+
+            // =========================================================================
+            // TOPIK 2: SIMBOL DAN PEMBUATAN FLOWCHART (4 SOAL)
+            // =========================================================================
+            {
+                id: 5,
+                topic: "Simbol dan Pembuatan Flowchart",
+                question: "Perhatikan simbol flowchart berbentuk <strong>belah ketupat (Diamond)</strong> di bawah ini. Fungsi utama simbol tersebut dalam diagram alir adalah:",
+                media: `<div class="flex justify-center p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <svg width="180" height="100" viewBox="0 0 180 100">
+                        <polygon points="90,10 165,50 90,90 15,50" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+                        <text x="90" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Kondisi?</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "Menunjukkan pengambilan keputusan (Decision) yang memiliki cabang kondisi Ya/Tidak.",
+                    "Menandai titik awal (Start) atau titik akhir (End) dari sebuah diagram alir.",
+                    "Menunjukkan proses perhitungan matematis atau pengolahan data di dalam memori.",
+                    "Menunjukkan proses pemasukan data (Input) dari keyboard atau tampilan hasil (Output)."
+                ],
+                correctIndex: 0,
+                explanation: "Simbol belah ketupat (Decision) digunakan untuk percabangan logika yang menghasilkan dua kemungkinan jalur aliran, yaitu Benar (Ya/True) dan Salah (Tidak/False)."
+            },
+            {
+                id: 6,
+                topic: "Simbol dan Pembuatan Flowchart",
+                question: "Jika kamu ingin membuat flowchart untuk meminta pengguna memasukkan angka jari-jari lingkaran lalu menampilkan hasil luasnya, pasangan simbol yang tepat untuk langkah <strong>Input</strong> dan <strong>Output</strong> adalah...",
+                media: null,
+                options: [
+                    "Jajar Genjang (Parallelogram)",
+                    "Persegi Panjang (Rectangle)",
+                    "Oval / Kapsul (Terminator)",
+                    "Lingkaran Kecil (On-Page Connector)"
+                ],
+                correctIndex: 0,
+                explanation: "Simbol Jajar Genjang (Input/Output) melambangkan proses memasukkan data ke dalam program maupun menampilkan informasi keluaran tanpa bergantung pada jenis perangkat kerasnya."
+            },
+            {
+                id: 7,
+                topic: "Simbol dan Pembuatan Flowchart",
+                question: "Perhatikan potongan flowchart berikut! Jika pengguna memasukkan <code>N = 8</code>, apa keluaran akhir yang dicetak oleh flowchart tersebut?",
+                media: `<div class="flex justify-center p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <svg width="320" height="230" viewBox="0 0 320 230">
+                        <!-- Input -->
+                        <polygon points="95,10 225,10 210,45 80,45" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                        <text x="152" y="32" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#065f46">Input N</text>
+                        <line x1="152" y1="45" x2="152" y2="68" stroke="#475569" stroke-width="2"/>
+                        <!-- Decision -->
+                        <polygon points="152,68 227,108 152,148 77,108" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                        <text x="152" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="bold" fill="#1e40af">N mod 2 == 0?</text>
+                        <!-- Left Branch (Ya) -->
+                        <line x1="77" y1="108" x2="45" y2="108" stroke="#475569" stroke-width="2"/>
+                        <line x1="45" y1="108" x2="45" y2="170" stroke="#475569" stroke-width="2"/>
+                        <text x="60" y="100" font-family="Inter, sans-serif" font-size="10" font-weight="bold" fill="#059669">Ya</text>
+                        <rect x="10" y="170" width="85" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                        <text x="52" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1e3a8a">Cetak "Genap"</text>
+                        <!-- Right Branch (Tidak) -->
+                        <line x1="227" y1="108" x2="265" y2="108" stroke="#475569" stroke-width="2"/>
+                        <line x1="265" y1="108" x2="265" y2="170" stroke="#475569" stroke-width="2"/>
+                        <text x="232" y="100" font-family="Inter, sans-serif" font-size="10" font-weight="bold" fill="#dc2626">Tidak</text>
+                        <rect x="220" y="170" width="90" height="36" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                        <text x="265" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#7f1d1d">Cetak "Ganjil"</text>
+                    </svg>
+                </div>`,
+                options: [
+                    "Genap",
+                    "Ganjil",
+                    "8",
+                    "0"
+                ],
+                correctIndex: 0,
+                explanation: "Operator <code>mod</code> (modulus) menghitung sisa bagi. Karena <code>8 mod 2 = 0</code> (habis dibagi 2), kondisi bernilai Ya, sehingga flowchart mengeksekusi cabang kiri dan mencetak 'Genap'."
+            },
+            {
+                id: 8,
+                topic: "Simbol dan Pembuatan Flowchart",
+                question: "Simbol <strong>Terminator</strong> (berbentuk kapsul/oval) wajib diletakkan di bagian mana pada sebuah flowchart yang baik?",
+                media: null,
+                options: [
+                    "Hanya di bagian paling awal (Mulai/Start) dan paling akhir (Selesai/End) aliran program.",
+                    "Di setiap sebelum dan sesudah proses perhitungan rumus matematika.",
+                    "Di tengah-tengah percabangan untuk menghubungkan dua halaman yang berbeda.",
+                    "Di sebelah kiri simbol proses sebagai keterangan komentar program."
+                ],
+                correctIndex: 0,
+                explanation: "Simbol Terminator menandai titik permulaan (Start) dan titik berakhirnya (End) seluruh rangkaian proses dalam sebuah flowchart."
+            },
+
+            // =========================================================================
+            // TOPIK 3: MODULARISASI: FUNGSI DAN PROSEDUR (4 SOAL)
+            // =========================================================================
+            {
+                id: 9,
+                topic: "Modularisasi: Fungsi dan Prosedur",
+                question: "Dalam pemrograman, konsep memecah program besar yang kompleks menjadi bagian-bagian sub-program kecil yang mandiri disebut...",
+                media: null,
+                options: [
+                    "Modularisasi",
+                    "Kompilasi",
+                    "Enkripsi",
+                    "Iterasi"
+                ],
+                correctIndex: 0,
+                explanation: "Modularisasi adalah teknik pemrograman dengan membagi masalah besar menjadi modul-modul kecil (fungsi atau prosedur) agar kode lebih rapi, mudah dibaca, mudah diuji, dan dapat digunakan ulang (reusable)."
+            },
+            {
+                id: 10,
+                topic: "Modularisasi: Fungsi dan Prosedur",
+                question: "Apa perbedaan mendasar antara <strong>Fungsi (Function)</strong> dan <strong>Prosedur (Procedure)</strong> dalam konsep modularisasi program?",
+                media: null,
+                options: [
+                    "Fungsi mengembalikan sebuah nilai hasil (return value) kepada pemanggilnya, sedangkan Prosedur hanya menjalankan serangkaian perintah tanpa mengembalikan nilai.",
+                    "Prosedur hanya bisa digunakan dalam bahasa Python, sedangkan Fungsi hanya bisa digunakan dalam Scratch.",
+                    "Fungsi tidak boleh memiliki parameter masukan, sedangkan Prosedur wajib memiliki minimal dua parameter.",
+                    "Prosedur berjalan lebih cepat daripada Fungsi karena tidak memerlukan memori komputer."
+                ],
+                correctIndex: 0,
+                explanation: "Ciri khas utama Fungsi (Function) adalah adanya nilai kembalian (menggunakan kata kunci <code>return</code>), sedangkan Prosedur (Procedure) mengeksekusi tugas tertentu (seperti mencetak teks ke layar) tanpa mengembalikan nilai."
+            },
+            {
+                id: 11,
+                topic: "Modularisasi: Fungsi dan Prosedur",
+                question: "Perhatikan definisi fungsi Python berikut. Jika dipanggil dengan perintah <code>print(hitung_diskon(100000, 20000))</code>, nilai apa yang dikembalikan?",
+                media: `<pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">def hitung_diskon(harga_awal, potongan):
+    harga_akhir = harga_awal - potongan
+    return harga_akhir</pre>`,
+                options: [
+                    "80000",
+                    "120000",
+                    "20000",
+                    "harga_akhir"
+                ],
+                correctIndex: 0,
+                explanation: "Parameter <code>harga_awal</code> menerima nilai 100000 dan <code>potongan</code> menerima 20000. Di dalam fungsi dihitung <code>100000 - 20000 = 80000</code>, lalu dikembalikan melalui pernyataan <code>return</code>."
+            },
+            {
+                id: 12,
+                topic: "Modularisasi: Fungsi dan Prosedur",
+                question: "Manakah di bawah ini yang merupakan keuntungan utama menerapkan modularisasi (fungsi/prosedur) saat mengerjakan proyek aplikasi bersama tim?",
+                media: null,
+                options: [
+                    "Kode modul dapat dipanggil berulang kali tanpa menulis ulang kode yang sama (reusability) serta memudahkan pembagian tugas antar anggota tim.",
+                    "Ukuran file program menjadi jauh lebih besar sehingga terlihat lebih profesional.",
+                    "Program tidak lagi membutuhkan variabel maupun tipe data sama sekali.",
+                    "Komputer dapat memperbaiki kesalahan logika secara otomatis tanpa perlu diperiksa programmer."
+                ],
+                correctIndex: 0,
+                explanation: "Modularisasi mencegah pengulangan kode (DRY - Don't Repeat Yourself), memudahkan pencarian kesalahan (debugging) per modul, dan memungkinkan kolaborasi tim secara paralel."
+            },
+
+            // =========================================================================
+            // TOPIK 4: PENGGUNAAN LIBRARY / PUSTAKA KODE (4 SOAL)
+            // =========================================================================
+            {
+                id: 13,
+                topic: "Penggunaan Library / Pustaka Kode",
+                question: "Dalam dunia pemrograman, apa yang dimaksud dengan <strong>Library (Pustaka Kode)</strong>?",
+                media: null,
+                options: [
+                    "Kumpulan fungsi, modul, dan kode siap pakai yang telah dibuat sebelumnya untuk membantu programmer menyelesaikan tugas tertentu tanpa membuat dari nol.",
+                    "Aplikasi pengolah kata yang digunakan untuk mengetik laporan dokumentasi perangkat lunak.",
+                    "Perangkat keras penyimpanan eksternal tempat mencadangkan seluruh file sistem operasi.",
+                    "Kesalahan penulisan tata bahasa pemrograman yang menyebabkan program gagal dijalankan."
+                ],
+                correctIndex: 0,
+                explanation: "Library adalah koleksi subprogram/fungsi yang sudah teruji dan siap diimpor ke dalam proyek kita (misalnya pustaka matematika, grafik, atau pengolahan data) untuk mempercepat pengembangan program."
+            },
+            {
+                id: 14,
+                topic: "Penggunaan Library / Pustaka Kode",
+                question: "Dalam bahasa Python, kata kunci apa yang digunakan di bagian awal kode program untuk memanggil pustaka bawaan seperti <code>math</code> atau <code>random</code>?",
+                media: null,
+                options: [
+                    "import",
+                    "export",
+                    "install",
+                    "return"
+                ],
+                correctIndex: 0,
+                explanation: "Kata kunci <code>import</code> (contoh: <code>import math</code>) digunakan di Python untuk memuat library/modul eksternal ke dalam program aktif."
+            },
+            {
+                id: 15,
+                topic: "Penggunaan Library / Pustaka Kode",
+                question: "Perhatikan potongan kode Python yang menggunakan pustaka <code>math</code> berikut. Berapa nilai yang akan ditampilkan di layar?",
+                media: `<pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">import math
+
+hasil = math.sqrt(64) + math.pow(2, 3)
+print(int(hasil))</pre>`,
+                options: [
+                    "16",
+                    "14",
+                    "70",
+                    "11"
+                ],
+                correctIndex: 0,
+                explanation: "Fungsi <code>math.sqrt(64)</code> menghitung akar kuadrat dari 64 yaitu <code>8.0</code>. Fungsi <code>math.pow(2, 3)</code> menghitung 2 pangkat 3 yaitu <code>8.0</code>. Hasil penjumlahannya adalah <code>8 + 8 = 16</code>."
+            },
+            {
+                id: 16,
+                topic: "Penggunaan Library / Pustaka Kode",
+                question: "Jika kamu ingin membuat program permainan tebak angka acak dari 1 sampai 100 di Python, pustaka standar (built-in library) manakah yang paling tepat digunakan?",
+                media: null,
+                options: [
+                    "random",
+                    "datetime",
+                    "turtle",
+                    "os"
+                ],
+                correctIndex: 0,
+                explanation: "Pustaka <code>random</code> menyediakan fungsi-fungsi pengacakan angka seperti <code>random.randint(1, 100)</code> untuk menghasilkan bilangan bulat acak dalam rentang tertentu."
+            },
+
+            // =========================================================================
+            // TOPIK 5: PRAKTIK PEMROGRAMAN VISUAL & TEKSTUAL (4 SOAL)
+            // =========================================================================
+            {
+                id: 17,
+                topic: "Pemrograman Visual & Tekstual",
+                question: "Apa perbedaan utama antara <strong>Pemrograman Visual</strong> (seperti Scratch/Blockly) dengan <strong>Pemrograman Tekstual</strong> (seperti Python)?",
+                media: null,
+                options: [
+                    "Pemrograman visual menyusun logika menggunakan blok-blok grafis (drag-and-drop), sedangkan pemrograman tekstual mengetikkan instruksi kode berbasis teks.",
+                    "Pemrograman visual hanya bisa dijalankan tanpa listrik, sedangkan pemrograman tekstual wajib menggunakan internet.",
+                    "Pemrograman visual tidak memiliki konsep perulangan (looping), sedangkan pemrograman tekstual memilikinya.",
+                    "Pemrograman tekstual lebih mudah dipelajari anak-anak karena tidak pernah terjadi kesalahan pengetikan (syntax error)."
+                ],
+                correctIndex: 0,
+                explanation: "Pemrograman visual menggunakan antarmuka blok warna-warni yang saling mengunci (sehingga meminimalkan syntax error), sedangkan pemrograman tekstual menggunakan penulisan sintaks teks murni seperti Python atau C++."
+            },
+            {
+                id: 18,
+                topic: "Pemrograman Visual & Tekstual",
+                question: "Perhatikan susunan blok visual (ala Scratch) di bawah ini. Jika diterjemahkan ke dalam kode tekstual <strong>Python</strong>, manakah kode yang memiliki logika paling sesuai?",
+                media: `<div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex flex-col items-start gap-1.5 font-sans text-xs sm:text-sm">
+                    <div class="px-3 py-1.5 rounded-lg bg-amber-500 text-white font-semibold shadow-sm">ketika bendera hijau diklik</div>
+                    <div class="px-3 py-1.5 rounded-lg bg-orange-500 text-white font-semibold shadow-sm ml-2">atur [skor v] ke (0)</div>
+                    <div class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-900 font-semibold shadow-sm ml-2">ulangi (5) kali</div>
+                    <div class="px-3 py-1.5 rounded-lg bg-orange-500 text-white font-semibold shadow-sm ml-6">ubah [skor v] sebesar (10)</div>
+                    <div class="px-3 py-1.5 rounded-lg bg-purple-600 text-white font-semibold shadow-sm ml-2">katakan (skor)</div>
+                </div>`,
+                options: [
+                    "skor = 0\nfor i in range(5):\n    skor = skor + 10\nprint(skor)",
+                    "skor = 5\nfor i in range(10):\n    skor = skor + 0\nprint(skor)",
+                    "skor = 10\nif skor == 5:\n    print(skor)",
+                    "while skor < 5:\n    print(10)"
+                ],
+                correctIndex: 0,
+                explanation: "Blok mengatur nilai awal <code>skor = 0</code>, kemudian melakukan perulangan sebanyak 5 kali (<code>for i in range(5)</code>) yang setiap iterasinya menambah skor sebesar 10 (<code>skor = skor + 10</code>), dan terakhir mencetak hasil akhir <code>skor</code> (yaitu 50)."
+            },
+            {
+                id: 19,
+                topic: "Pemrograman Visual & Tekstual",
+                question: "Dalam bahasa pemrograman tekstual <strong>Python</strong>, hal apa yang sangat krusial untuk menandai blok kode di dalam percabangan (<code>if</code>) atau perulangan (<code>for/while</code>) agar tidak terjadi <code>IndentationError</code>?",
+                media: null,
+                options: [
+                    "Spasi menjorok ke dalam (Indentasi) yang konsisten di awal baris kode.",
+                    "Tanda titik koma (;) di setiap akhir baris perintah.",
+                    "Tanda kurung kurawal { } untuk membungkus seluruh isi program.",
+                    "Penulisan seluruh nama variabel menggunakan huruf kapital semua."
+                ],
+                correctIndex: 0,
+                explanation: "Python menggunakan indentasi (spasi atau tab yang menjorok ke dalam secara konsisten) untuk mengelompokkan blok pernyataan, berbeda dengan bahasa C/Java yang memakai kurung kurawal."
+            },
+            {
+                id: 20,
+                topic: "Pemrograman Visual & Tekstual",
+                question: "Perhatikan kode program Python berikut! Jika dijalankan, angka berapa saja yang akan tercetak di layar secara berurutan?",
+                media: `<pre class="bg-slate-900 text-slate-100 p-4 rounded-xl font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">for angka in range(1, 6, 2):
+    print(angka, end=" ")</pre>`,
+                options: [
+                    "1 3 5",
+                    "1 2 3 4 5",
+                    "1 3 5 7",
+                    "2 4 6"
+                ],
+                correctIndex: 0,
+                explanation: "Fungsi <code>range(1, 6, 2)</code> memulai hitungan dari <code>1</code>, berhenti sebelum <code>6</code>, dengan langkah penambahan (step) sebesar <code>2</code>. Sehingga menghasilkan urutan bilangan: 1, 3, dan 5."
+            }
+        ];
+
+        // =========================================================================
+        // STATE MANAGEMENT APLIKASI
+        // =========================================================================
+        let studentData = {
+            name: "",
+            className: "",
+            absentNumber: ""
+        };
+
+        let quizQuestions = [];      // Array soal yang sudah diacak beserta opsi jawabannya
+        let userAnswers = [];        // Menyimpan index opsi yang dipilih user (null jika belum)
+        let doubtFlags = [];         // Menyimpan status ragu-ragu (boolean)
+        let currentIndex = 0;        // Indeks soal aktif (0 - 19)
+        
+        let timeRemaining = 30 * 60; // 30 menit dalam detik
+        let timerInterval = null;
+        let isQuizActive = false;
+        let violationCount = 0;
+        const MAX_VIOLATIONS = 3;
+
+        // =========================================================================
+        // FUNGSI PENGACAKAN (FISHER-YATES SHUFFLE)
+        // =========================================================================
+        function shuffleArray(array) {
+            const arr = array.slice();
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+            return arr;
+        }
+
+        function prepareRandomizedQuestions() {
+            // 1. Acak urutan 20 soal
+            const shuffledQs = shuffleArray(RAW_QUESTIONS);
+
+            // 2. Acak urutan opsi (A, B, C, D) pada masing-masing soal sambil melacak kunci jawaban baru
+            return shuffledQs.map(function(q) {
+                const mappedOptions = q.options.map(function(text, idx) {
+                    return {
+                        text: text,
+                        isCorrect: idx === q.correctIndex
+                    };
+                });
+                const shuffledOptions = shuffleArray(mappedOptions);
+                const newCorrectIndex = shuffledOptions.findIndex(function(opt) {
+                    return opt.isCorrect;
+                });
+
+                return Object.assign({}, q, {
+                    shuffledOptions: shuffledOptions.map(function(o) { return o.text; }),
+                    newCorrectIndex: newCorrectIndex
+                });
+            });
+        }
+
+        // =========================================================================
+        // MULAI KUIS & VALIDASI IDENTITAS
+        // =========================================================================
+        function startQuiz(useFullscreen) {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value;
+            const absentInput = document.getElementById('student-absent').value.trim();
+            const errorBox = document.getElementById('form-error');
+
+            if (!nameInput || !classInput || !absentInput || parseInt(absentInput) < 1) {
+                errorBox.classList.remove('hidden');
+                return;
+            }
+            errorBox.classList.add('hidden');
+
+            // Simpan Identitas
+            studentData = {
+                name: nameInput,
+                className: classInput,
+                absentNumber: absentInput.padStart(2, '0')
+            };
+
+            // Request Fullscreen jika dipilih
+            if (useFullscreen) {
+                requestAppFullscreen();
+            }
+
+            // Inisialisasi State Soal
+            quizQuestions = prepareRandomizedQuestions();
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            doubtFlags = new Array(quizQuestions.length).fill(false);
+            currentIndex = 0;
+            violationCount = 0;
+            isQuizActive = true;
+
+            // Update Header Info
+            document.getElementById('header-student-name').textContent = studentData.name;
+            document.getElementById('header-student-class').textContent = `Kelas ${studentData.className} • Absen ${studentData.absentNumber}`;
+            document.getElementById('quiz-header-info').classList.remove('hidden');
+
+            // Transisi Tampilan
+            document.getElementById('view-identity').classList.add('hidden');
+            document.getElementById('view-quiz').classList.remove('hidden');
+
+            // Render Navigasi & Soal Pertama
+            renderNavigationGrid();
+            renderQuestion(0);
+            startTimer();
+        }
+
+        // =========================================================================
+        // FULLSCREEN & ANTI-CURANG (CBT MODE RINGAN)
+        // =========================================================================
+        function requestAppFullscreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen().catch(() => {});
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            }
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                requestAppFullscreen();
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen().catch(() => {});
+                }
+            }
+        }
+
+        // Deteksi Perpindahan Tab / Minimize Browser
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden && isQuizActive) {
+                handleCheatingAttempt("Anda terdeteksi berpindah tab atau meminimalkan jendela browser.");
+            }
+        });
+
+        // Deteksi Kehilangan Fokus Jendela (Window Blur)
+        window.addEventListener("blur", () => {
+            if (isQuizActive && document.activeElement.tagName !== "IFRAME") {
+                // Cegah double trigger jika visibilitychange sudah berjalan
+                setTimeout(() => {
+                    if (!document.hidden && isQuizActive && !document.hasFocus()) {
+                        handleCheatingAttempt("Anda terdeteksi membuka aplikasi/jendela lain di luar layar ujian.");
+                    }
+                }, 200);
+            }
+        });
+
+        let lastViolationTime = 0;
+        function handleCheatingAttempt(reasonText) {
+            const now = Date.now();
+            // Debounce 1.5 detik agar tidak terhitung ganda pada satu kejadian yang sama
+            if (now - lastViolationTime < 1500) return;
+            lastViolationTime = now;
+
+            violationCount++;
+            
+            // Update Badge di Header
+            const badge = document.getElementById('violation-badge');
+            badge.classList.remove('hidden');
+            badge.classList.add('flex');
+            document.getElementById('violation-count').textContent = violationCount;
+
+            if (violationCount >= MAX_VIOLATIONS) {
+                // Otomatis submit jika mencapai batas pelanggaran
+                document.getElementById('modal-warning').classList.add('hidden');
+                submitQuiz(true);
+            } else {
+                document.getElementById('warning-message-text').textContent = reasonText;
+                document.getElementById('modal-violation-num').textContent = violationCount;
+                document.getElementById('modal-warning').classList.remove('hidden');
+            }
+        }
+
+        function acknowledgeWarning() {
+            document.getElementById('modal-warning').classList.add('hidden');
+            requestAppFullscreen();
+        }
+
+        // =========================================================================
+        // TIMER MUNDUR (30 MENIT)
+        // =========================================================================
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitQuiz(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            const formatted = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            const display = document.getElementById('timer-display');
+            const timerBox = document.getElementById('timer-box');
+
+            display.textContent = formatted;
+
+            // Ubah warna menjadi merah jika waktu tersisa < 5 menit
+            if (timeRemaining <= 300) {
+                timerBox.classList.remove('bg-blue-50', 'border-blue-200', 'text-blue-700');
+                timerBox.classList.add('bg-red-50', 'border-red-300', 'text-red-700');
+            }
+        }
+
+        // =========================================================================
+        // RENDER SOAL & NAVIGASI INTERAKTIF
+        // =========================================================================
+        function renderQuestion(index) {
+            currentIndex = index;
+            const q = quizQuestions[index];
+
+            // Header Info Soal
+            document.getElementById('current-q-num').textContent = index + 1;
+            document.getElementById('current-q-topic').textContent = q.topic;
+
+            // Teks Pertanyaan
+            document.getElementById('question-text').innerHTML = q.question;
+
+            // Media Tambahan (Kode / SVG Flowchart)
+            const mediaContainer = document.getElementById('question-media');
+            if (q.media) {
+                mediaContainer.innerHTML = q.media;
+                mediaContainer.classList.remove('hidden');
+            } else {
+                mediaContainer.innerHTML = '';
+                mediaContainer.classList.add('hidden');
+            }
+
+            // Pilihan Jawaban (A, B, C, D)
+            const optionsContainer = document.getElementById('options-container');
+            const letters = ['A', 'B', 'C', 'D'];
+            optionsContainer.innerHTML = '';
+
+            q.shuffledOptions.forEach((optText, optIdx) => {
+                const isSelected = userAnswers[index] === optIdx;
+                
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectOption(optIdx);
+                btn.className = `option-card w-full text-left p-4 rounded-xl border-2 flex items-start gap-3.5 cursor-pointer ${
+                    isSelected 
+                    ? 'border-blue-600 bg-blue-50/70 shadow-sm' 
+                    : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center font-heading font-bold text-sm shrink-0 transition ${
+                        isSelected 
+                        ? 'bg-blue-600 text-white' 
+                        : 'bg-slate-100 text-slate-600'
+                    }">
+                        ${letters[optIdx]}
+                    </span>
+                    <span class="text-sm sm:text-base text-slate-800 pt-1 leading-relaxed font-normal whitespace-pre-line">${escapeHTML(optText)}</span>
+                `;
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Status Checkbox Ragu-ragu
+            document.getElementById('doubt-checkbox').checked = doubtFlags[index];
+
+            // Tombol Prev / Next / Finish
+            document.getElementById('btn-prev').disabled = (index === 0);
+            
+            const btnNext = document.getElementById('btn-next');
+            const btnFinishInline = document.getElementById('btn-finish-inline');
+
+            if (index === quizQuestions.length - 1) {
+                btnNext.classList.add('hidden');
+                btnFinishInline.classList.remove('hidden');
+            } else {
+                btnNext.classList.remove('hidden');
+                btnFinishInline.classList.add('hidden');
+            }
+
+            updateNavigationGrid();
+        }
+
+        function escapeHTML(str) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            };
+            return String(str).replace(/[&<>'"]/g, function(tag) {
+                return map[tag] || tag;
+            });
+        }
+
+        function selectOption(optIdx) {
+            userAnswers[currentIndex] = optIdx;
+            renderQuestion(currentIndex);
+        }
+
+        function toggleDoubt() {
+            doubtFlags[currentIndex] = !doubtFlags[currentIndex];
+            document.getElementById('doubt-checkbox').checked = doubtFlags[currentIndex];
+            updateNavigationGrid();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                renderQuestion(currentIndex - 1);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizQuestions.length - 1) {
+                renderQuestion(currentIndex + 1);
+            }
+        }
+
+        function renderNavigationGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+
+            for (let i = 0; i < quizQuestions.length; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = i + 1;
+                btn.onclick = () => renderQuestion(i);
+                btn.id = `nav-btn-${i}`;
+                btn.className = "h-10 rounded-xl font-heading font-bold text-sm transition flex items-center justify-center cursor-pointer";
+                grid.appendChild(btn);
+            }
+            updateNavigationGrid();
+        }
+
+        function updateNavigationGrid() {
+            let answeredCount = 0;
+
+            for (let i = 0; i < quizQuestions.length; i++) {
+                const btn = document.getElementById(`nav-btn-${i}`);
+                if (!btn) continue;
+
+                const isAnswered = userAnswers[i] !== null;
+                const isDoubt = doubtFlags[i];
+                const isCurrent = (i === currentIndex);
+
+                if (isAnswered) answeredCount++;
+
+                // Reset classes
+                btn.className = "h-10 rounded-xl font-heading font-bold text-sm transition flex items-center justify-center cursor-pointer ";
+
+                if (isDoubt) {
+                    btn.className += "bg-amber-400 text-amber-950 hover:bg-amber-500 ";
+                } else if (isAnswered) {
+                    btn.className += "bg-emerald-500 text-white hover:bg-emerald-600 ";
+                } else {
+                    btn.className += "bg-slate-100 text-slate-600 border border-slate-300 hover:bg-slate-200 ";
+                }
+
+                if (isCurrent) {
+                    btn.className += "ring-2 ring-offset-2 ring-blue-600 ";
+                }
+            }
+
+            document.getElementById('answered-counter').textContent = `${answeredCount} / ${quizQuestions.length} Terjawab`;
+        }
+
+        // =========================================================================
+        // KONFIRMASI & PENYELESAIAN KUIS
+        // =========================================================================
+        function openConfirmModal() {
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+            const unansweredCount = quizQuestions.length - answeredCount;
+            const doubtCount = doubtFlags.filter(d => d).length;
+
+            let msg = `Anda telah menjawab <strong>${answeredCount} dari ${quizQuestions.length}</strong> soal.`;
+            if (unansweredCount > 0) {
+                msg += ` Masih ada <span class="text-red-600 font-semibold">${unansweredCount} soal belum dijawab</span>.`;
+            }
+            if (doubtCount > 0) {
+                msg += ` Terdapat <span class="text-amber-600 font-semibold">${doubtCount} soal ditandai ragu-ragu</span>.`;
+            }
+            msg += `<br><br>Apakah Anda yakin ingin mengakhiri ujian dan melihat hasil?`;
+
+            document.getElementById('confirm-summary-text').innerHTML = msg;
+            document.getElementById('modal-confirm').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('modal-confirm').classList.add('hidden');
+        }
+
+        function submitQuiz(isForced = false) {
+            isQuizActive = false;
+            clearInterval(timerInterval);
+            closeConfirmModal();
+            document.getElementById('modal-warning').classList.add('hidden');
+
+            // Keluar dari fullscreen jika aktif
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+
+            // Sembunyikan header timer & tampilan kuis
+            document.getElementById('quiz-header-info').classList.add('hidden');
+            document.getElementById('view-quiz').classList.add('hidden');
+            document.getElementById('view-result').classList.remove('hidden');
+
+            // Hitung Skor & Analisis Topik
+            calculateAndRenderResults();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // KALKULASI SKOR, ANALISIS TOPIK & PEMBAHASAN LENGKAP
+        // =========================================================================
+        function calculateAndRenderResults() {
+            let correctTotal = 0;
+            
+            // Struktur tracking per topik
+            const topicStats = {
+                "Pembuatan Pseudocode": { correct: 0, total: 0 },
+                "Simbol dan Pembuatan Flowchart": { correct: 0, total: 0 },
+                "Modularisasi: Fungsi dan Prosedur": { correct: 0, total: 0 },
+                "Penggunaan Library / Pustaka Kode": { correct: 0, total: 0 },
+                "Pemrograman Visual & Tekstual": { correct: 0, total: 0 }
+            };
+
+            quizQuestions.forEach((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.newCorrectIndex;
+                if (isCorrect) correctTotal++;
+
+                if (topicStats[q.topic]) {
+                    topicStats[q.topic].total++;
+                    if (isCorrect) topicStats[q.topic].correct++;
+                }
+            });
+
+            // Skor Skala 0 - 100 (20 soal x 5 poin = 100)
+            const finalScore = Math.round((correctTotal / quizQuestions.length) * 100);
+            const isPassed = finalScore >= 80;
+
+            // Populate Identitas & Skor
+            const now = new Date();
+            document.getElementById('print-timestamp').textContent = `Waktu Selesai: ${now.toLocaleDateString('id-ID', { dateStyle: 'full' })} pukul ${now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB`;
+
+            document.getElementById('res-student-name').textContent = studentData.name;
+            document.getElementById('res-student-class').textContent = `Kelas ${studentData.className} • Absen ${studentData.absentNumber}`;
+            document.getElementById('res-correct-count').textContent = `${correctTotal} / ${quizQuestions.length} Soal`;
+            document.getElementById('res-violations').textContent = `${violationCount} Peringatan`;
+
+            const scoreEl = document.getElementById('res-score');
+            scoreEl.textContent = finalScore;
+            scoreEl.className = `font-heading text-6xl font-extrabold my-1 ${isPassed ? 'text-emerald-600' : 'text-red-600'}`;
+
+            const statusBadge = document.getElementById('res-status-badge');
+            if (isPassed) {
+                statusBadge.textContent = "TUNTAS / LULUS REMEDIAL (≥ 80)";
+                statusBadge.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-800 border border-emerald-300";
+            } else {
+                statusBadge.textContent = "BELUM TUNTAS (< 80) • PERLU BELAJAR ULANG";
+                statusBadge.className = "px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-red-100 text-red-800 border border-red-300";
+            }
+
+            // Render Analisis per Topik
+            const topicContainer = document.getElementById('topic-analysis-container');
+            topicContainer.innerHTML = '';
+
+            Object.keys(topicStats).forEach(topicName => {
+                const stat = topicStats[topicName];
+                const pct = Math.round((stat.correct / stat.total) * 100);
+                
+                let barColor = "bg-emerald-500";
+                let badgeText = "Sangat Baik";
+                let badgeClass = "bg-emerald-50 text-emerald-700 border-emerald-200";
+
+                if (pct < 50) {
+                    barColor = "bg-red-500";
+                    badgeText = "Perlu Pendalaman";
+                    badgeClass = "bg-red-50 text-red-700 border-red-200";
+                } else if (pct < 75) {
+                    barColor = "bg-amber-500";
+                    badgeText = "Cukup";
+                    badgeClass = "bg-amber-50 text-amber-700 border-amber-200";
+                }
+
+                const card = document.createElement('div');
+                card.className = "p-4 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h4 class="font-heading font-semibold text-sm text-slate-800 leading-snug">${topicName}</h4>
+                            <span class="px-2 py-0.5 rounded text-[11px] font-semibold border shrink-0 ${badgeClass}">${badgeText}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-3">Benar <strong>${stat.correct}</strong> dari <strong>${stat.total}</strong> soal (${pct}%)</p>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                        <div class="${barColor} h-2 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                topicContainer.appendChild(card);
+            });
+
+            // Render Pembahasan Lengkap
+            renderReviewList('all');
+        }
+
+        function filterReview(mode) {
+            const btnAll = document.getElementById('filter-all');
+            const btnWrong = document.getElementById('filter-wrong');
+
+            if (mode === 'all') {
+                btnAll.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white cursor-pointer";
+                btnWrong.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+            } else {
+                btnWrong.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white cursor-pointer";
+                btnAll.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+            }
+            renderReviewList(mode);
+        }
+
+        function renderReviewList(filterMode) {
+            const reviewContainer = document.getElementById('review-list');
+            reviewContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            let shownCount = 0;
+
+            quizQuestions.forEach((q, idx) => {
+                const userAnsIdx = userAnswers[idx];
+                const isCorrect = userAnsIdx === q.newCorrectIndex;
+
+                if (filterMode === 'wrong' && isCorrect) return;
+                shownCount++;
+
+                const userAnsText = userAnsIdx !== null 
+                    ? `${letters[userAnsIdx]}. ${escapeHTML(q.shuffledOptions[userAnsIdx])}` 
+                    : '<span class="italic text-slate-400">Tidak dijawab</span>';
+
+                const item = document.createElement('div');
+                item.className = `p-5 rounded-2xl border print-break-inside ${
+                    isCorrect ? 'border-slate-200 bg-white' : 'border-red-200 bg-red-50/20'
+                }`;
+
+                item.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-heading font-bold text-xs">No. ${idx + 1}</span>
+                            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">${q.topic}</span>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                            isCorrect 
+                            ? 'bg-emerald-100 text-emerald-800' 
+                            : 'bg-red-100 text-red-800'
+                        }">
+                            ${isCorrect ? '✓ Jawaban Benar' : '✕ Jawaban Keliru'}
+                        </span>
+                    </div>
+
+                    <div class="text-sm sm:text-base text-slate-800 font-medium mb-3 leading-relaxed">${q.question}</div>
+                    
+                    ${q.media ? `<div class="mb-4">${q.media}</div>` : ''}
+
+                    <div class="p-3 rounded-xl border text-xs sm:text-sm ${isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-red-50 border-red-200'}">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider ${isCorrect ? 'text-emerald-700' : 'text-red-700'} mb-1">Jawaban Anda:</span>
+                        <div class="text-slate-800 font-medium whitespace-pre-line">${userAnsText}</div>
+                    </div>
+                `;
+
+                reviewContainer.appendChild(item);
+            });
+
+            if (shownCount === 0) {
+                reviewContainer.innerHTML = `
+                    <div class="text-center py-8 text-slate-500 text-sm">
+                        Luar biasa! Tidak ada jawaban yang keliru. Semua soal telah dijawab dengan benar.
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
